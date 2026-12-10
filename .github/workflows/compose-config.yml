@@ -1,0 +1,25 @@
+name: Compose Config
+
+on:
+  push:
+    paths:
+      - '.github/workflows/compose-config.yml'
+      - 'hermes/.env.example'
+      - 'hermes/compose.yml'
+  pull_request:
+    paths:
+      - '.github/workflows/compose-config.yml'
+      - 'hermes/.env.example'
+      - 'hermes/compose.yml'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate Compose
+        run: |
+          cp hermes/.env.example hermes/.env
+          echo "Validating Compose"
+          docker compose -f compose.yml config >/dev/null && echo OK

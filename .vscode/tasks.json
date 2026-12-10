@@ -1,0 +1,43 @@
+{
+  // See https://go.microsoft.com/fwlink/?LinkId=733558
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "shell",
+      "label": "Start Project",
+      "command": "docker compose -f hermes/compose.yml up -d",
+      "problemMatcher": []
+    },
+    {
+      "type": "shell",
+      "label": "Stop Project",
+      "command": "docker compose -f hermes/compose.yml down",
+      "problemMatcher": []
+    },
+    {
+      "type": "shell",
+      "label": "Validate Compose",
+      "command": "docker compose -f hermes/compose.yml config ${input:redirect} && echo OK",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "redirect",
+      "type": "command",
+      "command": "extension.commandvariable.pickStringRemember",
+      "args": {
+        "description": "Which CLI environment are you using?",
+        "key": "redirect",
+        "options": [
+          ["bash", ">/dev/null"],
+          ["cmd", ">nul"],
+          ["pwsh", ">$null"]
+        ]
+      }
+    }
+  ]
+}
